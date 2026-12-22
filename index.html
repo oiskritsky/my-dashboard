@@ -710,6 +710,9 @@ if ("serviceWorker" in navigator &&
 
 /* ==================== СТАРТ ==================== */
 $("#bm-code").value = BOOKMARKLET;
+// остатки старых версий (хранили логин/пароль сайта на устройстве) — стереть
+localStorage.removeItem("apb_creds");
+localStorage.removeItem("apb_session");
 try { vault = JSON.parse(localStorage.getItem(LS_VAULT) || "null"); } catch (e) { vault = null; }
 if (location.hash.startsWith("#sync=")) {
   const code = location.hash.slice(6);
