@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#223140">
+<meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Мой бонус">
-<title>АвтоПром · Мой бонус</title>
+<title>Мой бонус</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <style>
@@ -18,13 +19,13 @@
     --card-2:#33475C;
     --line:#3E5468;
     --text:#EAF1F7;
-    --muted:#9FB2C3;
-    --dim:#9AAFC2;
+    --muted:#B5C6D6;
     --accent:#F5A524;
     --accent-ink:#2A1D05;
     --base:#6C8EBF;
     --extra:#2FBF9B;
-    --danger:#E5695E;
+    --extra-ink:#45D6B2;
+    --danger:#F5A29A;
     --radius:16px;
     --radius-s:10px;
     --font:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -46,97 +47,110 @@
   .wrap{max-width:var(--col);margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
   .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
-  /* ---------- login ---------- */
-  #screen-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:calc(28px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
-  .login-card{width:100%;max-width:380px;background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);padding:30px 26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+  /* ---------- вход / первая настройка ---------- */
+  #screen-entry{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;
+    padding:calc(28px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+  .card-entry{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:28px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
   .brand-line{display:flex;align-items:center;gap:10px;margin-bottom:4px}
   .brand-line svg{width:34px;height:34px;flex:none}
   .brand-name{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--muted)}
-  .login-title{font-size:24px;font-weight:700;margin:14px 0 2px}
-  .login-sub{font-size:13.5px;color:var(--muted);line-height:1.45;margin-bottom:20px}
+  .entry-title{font-size:24px;font-weight:700;margin:14px 0 4px;line-height:1.25}
+  .entry-sub{font-size:14.5px;color:var(--muted);line-height:1.5;margin-bottom:18px}
   .field{margin-bottom:14px}
-  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:.04em}
+  .field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;letter-spacing:.04em}
   .field input{
     width:100%;height:46px;border-radius:var(--radius-s);border:1px solid var(--line);
-    background:var(--bg);color:var(--text);font-size:15px;padding:0 14px;outline:none;
+    background:var(--bg);color:var(--text);font-size:16px;padding:0 14px;outline:none;
     transition:border-color .15s;
   }
   .field input:focus{border-color:var(--accent)}
-  .field input::placeholder{color:var(--dim)}
-  .remember{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);
-    margin-bottom:16px;cursor:pointer;user-select:none}
-  .remember input{width:17px;height:17px;accent-color:var(--accent)}
+  .field input::placeholder{color:var(--muted)}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;
     border-radius:var(--radius-s);border:0;background:var(--accent);color:var(--accent-ink);
     font-size:15px;font-weight:700;cursor:pointer;transition:filter .15s, transform .06s;
-    font-family:var(--font);
+    font-family:var(--font);text-decoration:none;
   }
   .btn:hover{filter:brightness(1.06)}
   .btn:active{transform:translateY(1px)}
   .btn[disabled]{opacity:.65;cursor:default}
   .btn-ghost{
-    background:transparent;color:var(--muted);border:1px solid var(--line);
-    font-weight:600;height:40px;
+    background:transparent;color:var(--text);border:1px solid var(--line);
+    font-weight:600;height:44px;
   }
-  .login-err{display:none;margin:0 0 12px;font-size:13px;color:#F0837A;line-height:1.4}
-  .login-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
-    font-size:12.5px;color:var(--muted);line-height:1.5}
-  .login-note b{color:var(--text);font-weight:600}
-  .linklike{background:none;border:0;color:var(--accent);font-size:12px;cursor:pointer;
-    padding:0;font-family:var(--font);text-decoration:underline;text-underline-offset:2px}
+  .btn-danger{background:transparent;color:var(--danger);border:1px solid rgba(245,162,154,.45);font-weight:600;height:44px}
+  .btn + .btn{margin-top:8px}
+  .entry-err{display:none;margin:0 0 12px;font-size:14px;color:var(--danger);line-height:1.45}
+  .steps{margin:0 0 16px 0;padding-left:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding-left:34px;font-size:14.5px;line-height:1.5;color:var(--muted);margin-bottom:12px}
+  .steps li b{color:var(--text);font-weight:600}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:11px;
+    background:var(--bg);border:1px solid var(--line);color:var(--accent);font-size:12.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+  .hint{font-size:14px;line-height:1.5;color:var(--muted);margin:12px 0 0;padding:10px 12px;border-radius:var(--radius-s);
+    background:var(--bg);border:1px solid var(--line)}
+  .divider{height:1px;background:var(--line);margin:18px 0 14px}
+  .mini-title{font-size:14px;font-weight:600;margin-bottom:10px}
+  .bm-code{width:100%;height:84px;border-radius:var(--radius-s);border:1px solid var(--line);background:var(--bg);
+    color:var(--muted);font-family:var(--mono);font-size:13px;padding:8px 10px;resize:none;word-break:break-all;margin:8px 0 10px}
+  .privacy{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--muted);line-height:1.5}
+  .privacy b{color:var(--text);font-weight:600}
+  details.more summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);list-style:none;
+    display:flex;align-items:center;gap:6px;user-select:none}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary svg{width:12px;height:12px;transition:transform .15s}
+  details.more[open] summary svg{transform:rotate(90deg)}
 
-  /* ---------- header ---------- */
+  /* ---------- шапка ---------- */
   .top{padding:calc(22px + env(safe-area-inset-top)) 0 8px}
   .brand-row{display:flex;align-items:center;gap:9px;margin-bottom:16px}
   .brand-row svg{width:20px;height:20px}
-  .brand-row span{font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--dim)}
+  .brand-row span{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--muted)}
   .who{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
   .who h1{font-size:19px;font-weight:700;line-height:1.25}
   .who .sub{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.35}
+  .who-actions{flex:none;display:flex;align-items:center;gap:10px}
+  .icon-btn{flex:none;width:42px;height:42px;border-radius:50%;background:var(--card-2);
+    border:1px solid var(--line);color:var(--text);display:flex;align-items:center;
+    justify-content:center;cursor:pointer;transition:border-color .15s}
+  .icon-btn:hover{border-color:var(--accent)}
+  .icon-btn svg{width:18px;height:18px}
   .avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--card-2);
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted)}
   .avatar svg{width:20px;height:20px}
-  .who-actions{flex:none;display:flex;align-items:center;gap:10px}
-  .icon-btn{flex:none;width:42px;height:42px;border-radius:50%;background:var(--card-2);
-    border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;
-    justify-content:center;cursor:pointer;transition:border-color .15s,color .15s}
-  .icon-btn:hover{border-color:var(--accent);color:var(--text)}
-  .icon-btn svg{width:18px;height:18px}
 
   .chips{display:flex;gap:7px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{
     flex:none;height:34px;padding:0 10px;border-radius:17px;border:1px solid var(--line);
-    background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;
+    background:transparent;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;
     font-family:var(--font);transition:all .15s;white-space:nowrap;
   }
   .chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .chip .dot{display:inline-block;width:6px;height:6px;border-radius:3px;background:var(--dim);margin-right:6px;vertical-align:1px}
-  .chip.active .dot{background:var(--accent-ink)}
 
   .hero{margin-top:14px;background:linear-gradient(160deg,var(--card) 0%,var(--card-2) 100%);
     border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px}
-  .hero .label{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .hero .label{font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
   .hero .total{font-size:44px;font-weight:700;line-height:1.15;margin:4px 0 2px}
-  .hero .unit{font-size:14px;color:var(--dim);font-weight:600;margin-left:4px}
+  .hero .unit{font-size:14px;color:var(--muted);font-weight:600;margin-left:4px}
   .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:13px;
-    background:rgba(0,0,0,.22);color:var(--muted);font-size:12px;font-weight:600}
+  .tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;
+    background:rgba(0,0,0,.22);color:var(--muted);font-size:12.5px;font-weight:600}
   .tag svg{width:12px;height:12px}
-  .tag.ok{color:var(--extra)}
+  .tag.ok{color:var(--extra-ink)}
   .month-note{margin-top:12px;font-size:14px;color:var(--muted);line-height:1.5;
     padding:10px 14px;border-radius:var(--radius-s);background:rgba(245,165,36,.08);
     border:1px solid rgba(245,165,36,.22)}
   .month-note b{color:var(--accent)}
 
-  /* ---------- sections ---------- */
+  /* ---------- секции ---------- */
   section{margin-top:26px}
   .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-  .sec-index{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:700}
+  .sec-index{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:700}
   .sec-title{font-size:16.5px;font-weight:700;letter-spacing:.01em}
-  .sec-cap{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .sec-cap{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 14px}
 
   .bar-stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--bg);margin-bottom:14px}
@@ -144,9 +158,9 @@
   .leg-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
   .leg-row:first-of-type{border-top:0}
   .leg-dot{flex:none;width:10px;height:10px;border-radius:3px}
-  .leg-name{font-size:13.5px;color:var(--text)}
+  .leg-name{font-size:14px;color:var(--text);line-height:1.4}
   .leg-val{margin-left:auto;font-size:14px;font-weight:700}
-  .leg-share{flex:none;width:46px;text-align:right;font-size:12px;color:var(--muted)}
+  .leg-share{flex:none;width:46px;text-align:right;font-size:12.5px;color:var(--muted)}
 
   .row-bar{height:6px;border-radius:3px;background:var(--bg);margin-top:7px;overflow:hidden}
   .row-bar i{display:block;height:100%;border-radius:3px}
@@ -157,7 +171,7 @@
   .item{padding:11px 0;border-top:1px solid var(--line)}
   .item:first-of-type{border-top:0;padding-top:2px}
   .item:last-of-type{padding-bottom:2px}
-  .badge{flex:none;font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);
+  .badge{flex:none;font-size:12px;font-weight:700;color:var(--text);background:var(--bg);
     border-radius:9px;padding:2px 8px;white-space:nowrap}
 
   .hist{display:flex;gap:10px;align-items:flex-end;height:96px;margin:6px 0 4px}
@@ -171,91 +185,112 @@
     font-size:14px;color:var(--muted);line-height:1.55}
 
   table.orders{width:100%;border-collapse:collapse;font-size:12.5px}
-  table.orders th{color:var(--dim);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.orders th{color:var(--muted);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
   table.orders td{padding:6px 8px;border-bottom:1px solid rgba(62,84,104,.45);white-space:nowrap}
   table.orders td.r,table.orders th.r{text-align:right}
   table.orders tr:last-child td{border-bottom:0}
-  .delta{font-size:12px;font-weight:700;border-radius:9px;padding:2px 8px}
-  .delta.up{color:#45D6B2;background:rgba(47,191,155,.12)}
-  .delta.down{color:#F5A29A;background:rgba(229,105,94,.12)}
-  .delta.zero{color:var(--dim);background:var(--bg)}
+  .delta{font-size:12.5px;font-weight:700;border-radius:9px;padding:2px 8px}
+  .delta.up{color:var(--extra-ink);background:rgba(47,191,155,.12)}
+  .delta.down{color:var(--danger);background:rgba(229,105,94,.12)}
+  .delta.zero{color:var(--muted);background:var(--bg)}
   .dyn-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
   .dyn-row:first-of-type{border-top:0}
-  .dyn-name{flex:none;width:74px;font-size:13px;font-weight:600}
+  .dyn-name{flex:none;width:84px;font-size:13px;font-weight:600}
   .dyn-bar{flex:1;height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
   .dyn-bar i{display:block;height:100%;border-radius:4px}
-  .dyn-total{flex:none;width:74px;text-align:right;font-size:13.5px;font-weight:700}
+  .dyn-total{flex:none;width:84px;text-align:right;font-size:13.5px;font-weight:700}
   .dyn-x{flex:none;width:64px;text-align:right}
 
   details.more{margin-top:10px}
-  details.more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);list-style:none;
-    display:flex;align-items:center;gap:6px;user-select:none}
-  details.more summary::-webkit-details-marker{display:none}
-  details.more summary svg{width:12px;height:12px;transition:transform .15s}
-  details.more[open] summary svg{transform:rotate(90deg)}
 
-  .empty{font-size:13.5px;color:var(--muted);line-height:1.55;padding:6px 2px}
-  .empty b{color:var(--accent);font-weight:600}
+  .empty{font-size:14px;color:var(--muted);line-height:1.55;padding:6px 2px}
 
   footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
     font-size:14px;color:var(--muted);line-height:1.6}
   footer .actions{display:flex;gap:10px;margin-top:14px}
   footer .actions .btn{width:auto;padding:0 18px;flex:none}
 
-  /* ---------- responsive ---------- */
+  /* ---------- окно «как обновить» ---------- */
+  .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal-bg{position:absolute;inset:0;background:rgba(10,18,25,.8)}
+  .modal-card{position:relative;width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .modal-card h2{font-size:19px;margin-bottom:14px;line-height:1.3}
+  .modal-last{font-size:14px;color:var(--muted);margin:4px 0 14px}
+  .modal-last b{color:var(--text)}
+  .modal-actions{display:flex;gap:10px}
+  .modal-actions .btn{width:auto;flex:1;padding:0 12px;height:44px}
+  .modal-actions .btn + .btn{margin-top:0}
+
   @media (min-width:720px){
     .wrap{padding:0 24px 56px}
     .top{padding-top:40px}
     .hero .total{font-size:52px}
-    .login-card{max-width:400px}
+    #screen-entry{align-items:center}
   }
 </style>
 </head>
 <body>
 
-<!-- ======================= LOGIN ======================= -->
-<div id="screen-login" hidden>
-  <div class="login-card">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 48 48">
+    <path d="M24 3.5 41 13v22L24 44.5 7 35V13Z" fill="none" stroke="#F5A524" stroke-width="3.4" stroke-linejoin="round"/>
+    <circle cx="24" cy="24" r="7.2" fill="#F5A524"/>
+  </symbol>
+</svg>
+
+<!-- ======================= ВХОД / ПЕРВАЯ НАСТРОЙКА ======================= -->
+<div id="screen-entry" hidden>
+  <div class="card-entry">
     <div class="brand-line">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path d="M24 3.5 41 13v22L24 44.5 7 35V13Z" fill="none" stroke="#F5A524" stroke-width="3.4" stroke-linejoin="round"/>
-        <circle cx="24" cy="24" r="7.2" fill="#F5A524"/>
-      </svg>
-      <div class="brand-name">AVTOPROM.TECH</div>
+      <svg width="34" height="34"><use href="#i-mark"/></svg>
+      <div class="brand-name">МОЙ БОНУС</div>
     </div>
-    <div class="login-title" id="login-title">Вход</div>
-    <div class="login-sub">Личный дашборд мотивации: бонусы, нормо-часы и заказ-наряды.</div>
-    <div class="login-err" id="login-err" role="alert"></div>
-    <form id="login-form" novalidate>
+    <div class="entry-title" id="entry-title"></div>
+    <div class="entry-sub" id="entry-sub"></div>
+    <div class="entry-err" id="entry-err" role="alert"></div>
+
+    <form id="entry-form" novalidate>
       <div class="field">
-        <label for="f-login">Логин или email</label>
-        <input id="f-login" type="text" inputmode="email" autocomplete="username" placeholder="login">
+        <label for="f-pass">Пароль синхронизации</label>
+        <input id="f-pass" type="password" autocomplete="off" placeholder="••••••••••">
       </div>
-      <div class="field">
-        <label for="f-pass">Пароль</label>
-        <input id="f-pass" type="password" autocomplete="current-password" placeholder="••••••••••">
-      </div>
-      <label class="remember"><input type="checkbox" id="f-remember" checked> Запомнить вход на этом устройстве</label>
-      <button class="btn" type="submit" id="btn-login">Войти</button>
+      <button class="btn" type="submit" id="btn-enter">Открыть</button>
     </form>
-    <div class="login-note" id="login-note">
-      <b>Приватность.</b> Данные хранятся на сервере только в зашифрованном виде (AES-256-GCM),
-      ключ выводится из вашего пароля прямо на устройстве (PBKDF2, 310 000 итераций) и никуда
-      не отправляется. Пароль на сервере не хранится вовсе.
+
+    <div id="entry-firstrun">
+      <ol class="steps">
+        <li>Откройте в этом браузере сайт <b>avtoprom.tech</b> и войдите как обычно.</li>
+        <li>Добавьте код закладки в закладки браузера — кнопка ниже.</li>
+        <li>На любой странице avtoprom.tech откройте закладку: данные зашифруются и откроются здесь.</li>
+      </ol>
+      <button class="btn btn-ghost" type="button" id="btn-copy-bm">Скопировать код закладки</button>
+      <div class="hint" id="bm-hint"></div>
+      <details class="more" style="margin-top:10px">
+        <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>Показать код</summary>
+        <textarea class="bm-code" id="bm-code" readonly></textarea>
+      </details>
+      <div class="divider"></div>
+      <a class="btn" href="https://avtoprom.tech/" target="_blank" rel="noopener">Открыть avtoprom.tech</a>
+    </div>
+
+    <div class="divider" id="paste-divider" hidden></div>
+    <button class="btn btn-ghost" type="button" id="btn-paste" hidden>Вставить новый код из буфера обмена</button>
+
+    <div class="privacy">
+      <b>Только на этом устройстве.</b> Данные хранятся здесь в зашифрованном виде (AES-256-GCM).
+      Пароль не сохраняется и никуда не отправляется; на сервере лежит один код приложения, без данных.
     </div>
   </div>
 </div>
 
-<!-- ======================= APP ======================= -->
+<!-- ======================= ПРИЛОЖЕНИЕ ======================= -->
 <div id="screen-app" hidden>
   <div class="wrap">
     <header class="top">
       <div class="brand-row">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M24 3.5 41 13v22L24 44.5 7 35V13Z" fill="none" stroke="#F5A524" stroke-width="3.4" stroke-linejoin="round"/>
-          <circle cx="24" cy="24" r="7.2" fill="#F5A524"/>
-        </svg>
-        <span>AVTOPROM.TECH</span>
+        <svg width="20" height="20"><use href="#i-mark"/></svg>
+        <span>МОЙ БОНУС</span>
       </div>
       <div class="who">
         <div>
@@ -263,16 +298,16 @@
           <div class="sub" id="who-sub"></div>
         </div>
         <div class="who-actions">
-          <button class="icon-btn" id="btn-logout" type="button" aria-label="Выйти" title="Выйти">
+          <button class="icon-btn" id="btn-sync-info" type="button" aria-label="Как обновить данные" title="Как обновить данные">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3v8"/><path d="M18.36 6.64a9 9 0 1 1-12.72 0"/>
+              <path d="M20 11a8 8 0 0 0-14.6-4.4L3 10"/><path d="M3 4v6h6"/><path d="M4 13a8 8 0 0 0 14.6 4.4L21 14"/><path d="M21 20v-6h-6"/>
             </svg>
           </button>
-          <div class="avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.5-5.5 8-5.5s6.4 1.9 8 5.5"/>
+          <button class="icon-btn" id="btn-lock" type="button" aria-label="Заблокировать" title="Заблокировать">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>
             </svg>
-          </div>
+          </button>
         </div>
       </div>
       <div class="chips" id="chips" role="tablist" aria-label="Месяц"></div>
@@ -280,239 +315,303 @@
         <div class="label">Итого бонусов</div>
         <div class="total num" id="hero-total"></div>
         <div class="meta" id="hero-meta"></div>
-        <div class="month-note" id="hero-note" hidden></div>
+        <div class="month-note" id="hero-note"></div>
       </div>
     </header>
 
     <main id="sections"></main>
 
     <footer>
-      Данные: avtoprom.tech · личный отчёт по мотивации · срез от <span class="num">23.12.2026</span>.
-      Данные расшифрованы на этом устройстве и на сервере лежат в зашифрованном виде.
-      Выход — кнопка питания в шапке: сохранённый вход стирается, данные с экрана уходят.
+      Данные — ваш личный отчёт с avtoprom.tech, обновлено <span id="foot-updated"></span>.
+      Хранятся только на этом устройстве в зашифрованном виде.
+      <div class="actions">
+        <button class="btn btn-danger" id="btn-wipe" type="button">Стереть данные с устройства</button>
+      </div>
     </footer>
+  </div>
+</div>
+
+<!-- ======================= КАК ОБНОВИТЬ ======================= -->
+<div class="modal" id="modal-sync" hidden>
+  <div class="modal-bg" id="modal-bg"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title">Как обновить данные</h2>
+    <ol class="steps">
+      <li>Откройте в этом браузере <b>avtoprom.tech</b> и войдите.</li>
+      <li>Нажмите закладку <b>«Мой бонус»</b> — отчёт прочитается, зашифруется и откроется здесь.</li>
+    </ol>
+    <p class="modal-last">Последняя синхронизация: <b id="modal-last"></b></p>
+    <div class="modal-actions">
+      <a class="btn" href="https://avtoprom.tech/" target="_blank" rel="noopener">Открыть avtoprom.tech</a>
+      <button class="btn btn-ghost" type="button" id="modal-close">Закрыть</button>
+    </div>
   </div>
 </div>
 
 <script>
 "use strict";
-/* Данные не вшиты: каждый пользователь расшифровывает свой личный шифроблоб (AES-256-GCM),
-   ключ выводится из логина и пароля на устройстве (PBKDF2-SHA256). */
+/* Данные живут только на устройстве: зашифрованный пакет в localStorage,
+   ключ выводится из пароля синхронизации (PBKDF2-SHA256, 310 000 итераций) при каждом открытии. */
 
-const LS_CREDS = "apb_creds"; // {u, p} — только на устройстве, если включено «запомнить»
-let APP_DATA = null;
+const SITE = "https://avtoprom.tech/";
+const APP = "https://oiskritsky.github.io/my-dashboard/";
+const BOOKMARKLET = "javascript:(function(){var s=document.createElement('script');s.src='" + APP + "sync.js?t='+Date.now();document.body.appendChild(s);})();";
+const LS_VAULT = "apb_vault";
+const ITERS = 310000;
+const TYPE_LABEL = {
+  "ТО": "Техобслуживание", "ПП": "Предпродажка", "ГР": "Гарантийный", "ГРД": "Гарантийный (дил.)",
+  "ВГР": "Возмещ. гарантийный", "ВНА": "Восстановление нового", "КА": "Комплектация", "ППТИ": "Предпродажка Trade-in"
+};
+const COLORS = { calc: "var(--accent)", base: "var(--base)", extra: "var(--extra)", adj: "var(--danger)" };
+const MONTH_TO = { Январь: "январю", Февраль: "февралю", Март: "марту", Апрель: "апрелю", Май: "маю", Июнь: "июню",
+  Июль: "июлю", Август: "августу", Сентябрь: "сентябрю", Октябрь: "октябрю", Ноябрь: "ноябрю", Декабрь: "декабрю" };
+
+let APP_DATA = null;      // расшифрованные данные (только в памяти)
 let currentMonth = null;
+let vault = null;         // { pack: base64url, at: timestamp } — из localStorage
+let pendingPack = null;   // новый пакет, ожидающий расшифровки (#sync=… или буфер)
 
-/* ==================== УТИЛИТЫ ==================== */
 const $ = (s) => document.querySelector(s);
 const fmt2 = (n) => n.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const fmt3 = (n) => n.toLocaleString("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 3 });
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/&lt;/g, "&lt;").replace(/>/g, "&gt;");
-const COLORS = { calc: "var(--accent)", base: "var(--base)", extra: "var(--extra)", adj: "var(--danger)" };
+const fmt3 = (n) => n.toLocaleString("ru-RU", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const enc = new TextEncoder();
-const dec = new TextDecoder();
+const IS_PACK = /^[A-Za-z0-9_-]{100,}$/;
 
-async function sha256Hex(str) {
-  const buf = await crypto.subtle.digest("SHA-256", enc.encode(str));
-  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+function b64url(bytes) {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
-function hexToBytes(hex) {
-  const out = new Uint8Array(hex.length / 2);
-  for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+function unb64url(s) {
+  s = s.replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  const bin = atob(s), out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 }
-async function deriveKey(login, password, saltHex, iters) {
-  const km = await crypto.subtle.importKey(
-    "raw", enc.encode(login.toLowerCase().trim() + "::" + password), "PBKDF2", false, ["deriveKey"]
-  );
-  return crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt: hexToBytes(saltHex), iterations: iters || 310000, hash: "SHA-256" },
+async function openPack(pack, pass) {
+  if (pack.length < 31 || pack[0] !== 1) throw new Error("Код не похож на данные синхронизации.");
+  const km = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: pack.slice(2, 18), iterations: ITERS, hash: "SHA-256" },
     km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
   );
+  let bytes;
+  try {
+    bytes = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: pack.slice(18, 30) }, key, pack.slice(30)));
+  } catch (e) {
+    throw new Error("Неверный пароль синхронизации.");
+  }
+  if (pack[1] === 1) {
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
-/* Загрузка и расшифровка личных данных */
-async function loadUserData(login, password) {
-  const kh = await sha256Hex(login.toLowerCase().trim());
-  let users;
-  try {
-    const r = await fetch("users.json?_=" + Date.now(), { cache: "no-store" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    users = await r.json();
-  } catch (e) {
-    throw new Error("Не удалось загрузить список пользователей — проверь интернет.");
-  }
-  const u = users.find((x) => x.kh === kh);
-  if (!u) throw new Error("Такой логин не найден: данные заведены только для добавленных пользователей.");
-  let buf;
-  try {
-    const r = await fetch(u.file + "?_=" + Date.now(), { cache: "no-store" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    buf = await r.arrayBuffer();
-  } catch (e) {
-    throw new Error("Файл данных не найден на сервере.");
-  }
-  const iv = new Uint8Array(buf.slice(0, 12));
-  const ct = buf.slice(12);
-  let pt;
-  try {
-    const key = await deriveKey(login, password, u.salt, u.iters);
-    pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, ct);
-  } catch (e) {
-    throw new Error("Неверный пароль для этого логина.");
-  }
-  return JSON.parse(dec.decode(pt));
-}
-
-/* ==================== ВХОД ==================== */
-function loginError(msg) {
-  const el = $("#login-err");
+/* ==================== ЭКРАН ВХОДА ==================== */
+function entryError(msg) {
+  const el = $("#entry-err");
   el.textContent = msg;
   el.style.display = "block";
 }
 function setBusy(on) {
-  const b = $("#btn-login");
+  const b = $("#btn-enter");
   b.disabled = on;
-  b.textContent = on ? "Вхожу…" : "Войти";
+  b.textContent = on ? "Расшифровываю…" : "Открыть";
 }
-$("#login-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const u = $("#f-login").value.trim();
-  const p = $("#f-pass").value;
-  if (u.length < 3 || p.length < 1) {
-    loginError("Введите логин и пароль.");
-    return;
+function showEntry(mode) {
+  $("#screen-app").hidden = true;
+  $("#screen-entry").hidden = false;
+  const t = $("#entry-title"), s = $("#entry-sub");
+  $("#entry-err").style.display = "none";
+  $("#entry-form").hidden = mode === "first-run";
+  $("#entry-firstrun").hidden = mode !== "first-run";
+  $("#btn-paste").hidden = mode === "first-run";
+  $("#paste-divider").hidden = mode === "first-run";
+  if (mode === "first-run") {
+    t.textContent = "Личный дашборд";
+    s.textContent = "Данных на этом устройстве пока нет. Настройте синхронизацию — один раз, пару минут.";
+    $("#bm-hint").textContent = /iPhone|iPad/i.test(navigator.userAgent)
+      ? "На iPhone: «Поделиться» → «Добавить закладку» на любой странице, затем в списке закладок нажмите «Изменить» и вставьте код в поле адреса. Если Safari убрал javascript: в начале — допишите его вручную."
+      : "На компьютере: добавьте любую страницу в закладки, затем в её свойствах вставьте код в поле адреса (URL).";
+  } else if (mode === "unlock") {
+    t.textContent = "Вход";
+    s.textContent = "Введите пароль синхронизации — он не хранится на устройстве.";
+    $("#f-pass").value = "";
+    $("#f-pass").focus();
+  } else {
+    t.textContent = "Получены данные";
+    s.textContent = "Введите пароль синхронизации, чтобы расшифровать и сохранить их на этом устройстве.";
+    $("#f-pass").value = "";
+    $("#f-pass").focus();
   }
+}
+$("#entry-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const pass = $("#f-pass").value;
+  if (pass.length < 4) { entryError("Введите пароль синхронизации."); return; }
+  const pack = pendingPack || (vault ? unb64url(vault.pack) : null);
+  if (!pack) { showEntry("first-run"); return; }
   setBusy(true);
   try {
-    const data = await loadUserData(u, p);
-    if ($("#f-remember").checked) {
-      localStorage.setItem(LS_CREDS, JSON.stringify({ u, p }));
-    } else {
-      localStorage.removeItem(LS_CREDS);
+    const data = await openPack(pack, pass);
+    if (pendingPack) {
+      vault = { pack: b64url(pendingPack), at: Date.now() };
+      localStorage.setItem(LS_VAULT, JSON.stringify(vault));
+      pendingPack = null;
     }
+    history.replaceState(null, "", location.pathname); // убрать код из адреса и истории
+    $("#f-pass").value = "";
     openApp(data);
   } catch (err) {
-    loginError(err && err.message ? err.message : "Ошибка входа.");
+    entryError(err && err.message ? err.message : "Не удалось расшифровать.");
   } finally {
     setBusy(false);
   }
 });
-$("#btn-logout").addEventListener("click", () => {
-  localStorage.removeItem(LS_CREDS);
-  APP_DATA = null;
-  $("#screen-app").hidden = true;
-  $("#screen-login").hidden = false;
-  $("#f-pass").value = "";
-  $("#login-err").style.display = "none";
-  $("#f-login").focus();
+$("#btn-paste").addEventListener("click", async () => {
+  $("#entry-err").style.display = "none";
+  let text = "";
+  try { text = (await navigator.clipboard.readText()).trim(); }
+  catch (e) { entryError("Не удалось прочитать буфер обмена — разрешите вставку."); return; }
+  if (!IS_PACK.test(text)) {
+    entryError("В буфере нет кода синхронизации. Запустите закладку на avtoprom.tech и нажмите «Скопировать код».");
+    return;
+  }
+  pendingPack = unb64url(text);
+  showEntry("sync");
+});
+$("#btn-copy-bm").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(BOOKMARKLET);
+    $("#bm-hint").textContent = "Код скопирован. Теперь вставьте его в адрес новой закладки.";
+  } catch (e) {
+    $("#bm-hint").textContent = "Выделите и скопируйте код вручную — он открывается по «Показать код».";
+  }
 });
 
-/* ==================== РЕНДЕР ДАШБОРДА ==================== */
+/* ==================== ПРИЛОЖЕНИЕ ==================== */
 function openApp(data) {
   APP_DATA = data;
-  currentMonth = data.months.find((m) => m.total > 0 && m.detail) ? data.months.find((m) => m.total > 0 && m.detail).id : data.months[0].id;
-  $("#screen-login").hidden = true;
+  currentMonth = [...data.months].reverse().find((m) => m.total > 0)?.id ?? data.months[0]?.id ?? null;
+  $("#screen-entry").hidden = true;
   $("#screen-app").hidden = false;
-  $("#who-name").textContent = APP_DATA.employee;
-  $("#who-sub").textContent = APP_DATA.role + " · данные от 23.12.2026";
+  $("#who-name").textContent = data.employee;
+  $("#who-sub").textContent = data.role + " · синхронизировано " + data.updatedAtLabel;
+  $("#foot-updated").textContent = data.updatedAtLabel;
+  $("#modal-last").textContent = data.updatedAtLabel;
   renderChips();
-  render(currentMonth);
+  if (currentMonth) render(currentMonth);
+  else $("#sections").innerHTML = '<section><div class="card"><div class="empty">В отчёте пока нет месяцев.</div></div></section>';
+  scrollTo(0, 0);
 }
+function lock() {
+  APP_DATA = null;
+  $("#sections").innerHTML = "";
+  showEntry("unlock");
+}
+$("#btn-lock").addEventListener("click", lock);
+$("#btn-wipe").addEventListener("click", () => {
+  if (!confirm("Стереть все данные с этого устройства? Их можно будет загрузить снова через закладку.")) return;
+  localStorage.removeItem(LS_VAULT);
+  vault = null;
+  pendingPack = null;
+  APP_DATA = null;
+  $("#sections").innerHTML = "";
+  showEntry("first-run");
+});
+$("#btn-sync-info").addEventListener("click", () => { $("#modal-sync").hidden = false; });
+$("#modal-close").addEventListener("click", () => { $("#modal-sync").hidden = true; });
+$("#modal-bg").addEventListener("click", () => { $("#modal-sync").hidden = true; });
 
 function renderChips() {
   const el = $("#chips");
   el.innerHTML = APP_DATA.months.map((m) =>
-    `<button class="chip" role="tab" data-month="${m.id}" aria-selected="false">${m.short} ${m.id.slice(0, 4)}</button>`
+    `<button class="chip" role="tab" data-month="${m.id}" aria-selected="false">${esc(m.short)} ${m.id.slice(0, 4)}</button>`
   ).join("");
-  el.addEventListener("click", (e) => {
+  el.onclick = (e) => {
     const b = e.target.closest("[data-month]");
     if (!b) return;
-    currentMonth = b.getAttribute("data-month");
-    render(currentMonth);
-  });
+    render(b.getAttribute("data-month"));
+  };
 }
 
 function render(monthId) {
+  currentMonth = monthId;
   const m = APP_DATA.months.find((x) => x.id === monthId);
+  if (!m) return;
   document.querySelectorAll("#chips .chip").forEach((c) => {
     const on = c.getAttribute("data-month") === monthId;
     c.classList.toggle("active", on);
     c.setAttribute("aria-selected", on ? "true" : "false");
   });
-
   $("#hero-total").innerHTML = fmt2(m.total) + '<span class="unit">баллов</span>';
   $("#hero-meta").innerHTML =
     `<span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h10"/></svg>Работ: ${m.works}</span>` +
     `<span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="num">${fmt3(m.hours)} НЧ</span></span>` +
-    `<span class="tag ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>Зафиксирован</span>`;
+    `<span class="tag ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>${esc(m.status)}</span>`;
+  $("#hero-note").innerHTML = monthNote(m);
 
-  const note = $("#hero-note");
-  if (m.note) { note.hidden = false; note.innerHTML = m.note; } else { note.hidden = true; }
-
-  let html = "";
-  html += secStructure(m);
-  html += secTypes(m);
-  html += m.detail ? secBrands(m) : secEmpty("по маркам");
-  html += m.detail ? secWorks(m) : secEmpty("состав работ");
-  html += m.detail ? secOrders(m) : secEmpty("заказ-наряды");
-  html += secDynamics(m);
-  $("#sections").innerHTML = html;
+  $("#sections").innerHTML =
+    secStructure(m) + secTypes(m) +
+    (m.detail ? secBrands(m) + secWorks(m) + secOrders(m) : secEmpty(m)) +
+    secDynamics(m);
 }
 
-function secHead(i, title, cap) {
-  return `<div class="sec-head"><span class="sec-index">${i}</span><span class="sec-title">${title}</span>` +
-    (cap ? `<span class="sec-cap">${cap}</span>` : "") + `</div>`;
+function monthNote(m) {
+  if (!m.total) return "Начислений пока нет — работы в этом месяце не заведены.";
+  const parts = [];
+  if (m.base > 0) parts.push(`базовый бонус — <b>${Math.round((m.base / m.total) * 100)}%</b> выплаты`);
+  if (m.extra > 0) parts.push(`доп. выработка <b>+${fmt2(m.extra)}</b>`);
+  const night = m.detail ? m.detail.night : null;
+  return `Сдельная часть — ${fmt2(m.calc.total)} · ${parts.join(" · ")}${night !== null ? ` · ночных часов: ${fmt2(night)}` : ""}.`;
 }
-
 function secStructure(m) {
   const parts = [
-    { key: "calc", label: "Сдельная часть (НЧ × 22)", v: m.calc.total },
+    { key: "calc", label: "Сдельная часть (НЧ × " + APP_DATA.rate + ")", v: m.calc.total },
     { key: "base", label: "Базовый бонус", v: m.base },
     { key: "extra", label: "Доп. выработка", v: m.extra },
     { key: "adj", label: "Корректировки", v: m.adj }
   ].filter((p) => p.v > 0);
-  let rows = parts.map((p) =>
+  const rows = parts.map((p) =>
     `<div class="leg-row"><span class="leg-dot" style="background:${COLORS[p.key]}"></span>` +
     `<span class="leg-name">${p.label}</span><span class="leg-val num">${fmt2(p.v)}</span>` +
-    `<span class="leg-share num">${Math.round((p.v / m.total) * 100)}%</span></div>`
+    `<span class="leg-share num">${m.total ? Math.round((p.v / m.total) * 100) : 0}%</span></div>`
   ).join("");
   let extraBlock = "";
   if (m.extraItems && m.extra > 0) {
-    const items = m.extraItems.map((it) =>
-      `<tr><td class="num">${it[0]}</td><td>Автомобиль ${it[1]}</td>` +
-      `<td class="r num">${fmt3(it[2])} НЧ</td><td class="r num">${fmt2(it[3])}</td></tr>`
-    ).join("");
     extraBlock =
       `<details class="more"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>` +
       `Все ${m.extraItems.length} записей доп. выработки</summary>` +
-      `<table class="orders" style="margin-top:10px"><thead><tr><th>Дата</th><th>Объект</th><th class="r">НЧ</th><th class="r">Баллы</th></tr></thead><tbody>${items}</tbody></table></details>`;
+      `<table class="orders" style="margin-top:10px"><thead><tr><th>Дата</th><th>Объект</th><th class="r">НЧ</th><th class="r">Баллы</th></tr></thead><tbody>` +
+      m.extraItems.map((it) => `<tr><td class="num">${esc(it[0])}</td><td>Автомобиль ${esc(it[1])}</td><td class="r num">${fmt3(it[2])} НЧ</td><td class="r num">${fmt2(it[3])}</td></tr>`).join("") +
+      `</tbody></table></details>`;
   }
   return `<section><div class="sec-head"><span class="sec-index">01</span><span class="sec-title">Структура выплаты</span>` +
     `<span class="sec-cap">итого ${fmt2(m.total)}</span></div>` +
-    `<div class="card"><div class="bar-stack" role="img" aria-label="Структура выплаты">` +
-    parts.map((p) => `<i style="width:${Math.max((p.v / m.total) * 100, 2)}%;background:${COLORS[p.key]}"></i>`).join("") +
-    `</div>${rows}${extraBlock}</div></section>`;
+    `<div class="card">${m.total ? `<div class="bar-stack" role="img" aria-label="Структура выплаты">` +
+      parts.map((p) => `<i style="width:${Math.max((p.v / m.total) * 100, 2)}%;background:${COLORS[p.key]}"></i>`).join("") + `</div>` : ""}` +
+    `${rows || '<div class="empty">Начислений в этом месяце нет.</div>'}${extraBlock}</div></section>`;
 }
-
 function secTypes(m) {
+  if (!m.calc.rows.length) return "";
   const max = Math.max(...m.calc.rows.map((r) => r.sum), 1);
   const rows = m.calc.rows.map((r) =>
-    `<div class="item"><div class="row-top"><span class="row-name">${r.name}</span>` +
+    `<div class="item"><div class="row-top"><span class="row-name">${esc(r.name)}</span>` +
     `<span class="row-val num">${fmt2(r.sum)}</span></div>` +
     `<div class="row-sub num">${fmt3(r.h)} НЧ × ${APP_DATA.rate} = ${fmt2(r.sum)}</div>` +
     `<div class="row-bar"><i style="width:${(r.sum / max) * 100}%;background:var(--accent)"></i></div></div>`
   ).join("");
   return `<section><div class="sec-head"><span class="sec-index">02</span><span class="sec-title">По типам ремонта</span>` +
-    `<span class="sec-cap">сдельная часть ${fmt2(m.calc.total)}</span></div>` +
-    `<div class="card">${m.calc.rows.length ? rows : '<div class="empty">Работ в этом месяце нет.</div>'}</div></section>`;
+    `<span class="sec-cap">сдельная часть ${fmt2(m.calc.total)}</span></div><div class="card">${rows}</div></section>`;
 }
-
 function secBrands(m) {
   const d = m.detail;
   const max = Math.max(...d.brands.map((b) => b[3]), 1);
   const rows = d.brands.map((b) =>
-    `<div class="item"><div class="row-top"><span class="row-name">${b[0]}</span>` +
+    `<div class="item"><div class="row-top"><span class="row-name">${esc(b[0])}</span>` +
     `<span class="badge num">${b[1]} ЗН</span><span class="row-val num">${fmt2(b[3])}</span></div>` +
     `<div class="row-sub num">${fmt3(b[2])} НЧ</div>` +
     `<div class="row-bar"><i style="width:${(b[3] / max) * 100}%;background:var(--base)"></i></div></div>`
@@ -520,21 +619,22 @@ function secBrands(m) {
   return `<section><div class="sec-head"><span class="sec-index">03</span><span class="sec-title">По маркам</span>` +
     `<span class="sec-cap">${d.brands.length} марок</span></div><div class="card">${rows}</div></section>`;
 }
-
 function secWorks(m) {
   const d = m.detail;
   const max = Math.max(...d.works.map((w) => w[2]), 1);
-  const rows = d.works.map((w, idx) =>
-    `<div class="item"><div class="row-top"><span class="row-name"${idx === d.works.length - 1 ? ' style="color:var(--muted)"' : ""}>${esc(w[0])}</span>` +
-    `<span class="badge num">×${w[1]}</span><span class="row-val num">${fmt3(w[2])}</span></div>` +
-    (idx === d.works.length - 1 ? "" : `<div class="row-bar"><i style="width:${(w[2] / max) * 100}%;background:var(--extra)"></i></div>`) +
-    `</div>`
-  ).join("");
+  const rows = d.works.map((w, idx) => {
+    const rest = idx === d.works.length - 1 && w[0].startsWith("Прочие");
+    return `<div class="item"><div class="row-top"><span class="row-name"${rest ? ' style="color:var(--muted)"' : ""}>${esc(w[0])}</span>` +
+      `<span class="badge num">×${w[1]}</span><span class="row-val num">${fmt3(w[2])}</span></div>` +
+      (rest ? "" : `<div class="row-bar"><i style="width:${(w[2] / max) * 100}%;background:var(--extra)"></i></div>`) + `</div>`;
+  }).join("");
+  const top = d.works[0];
+  const share = m.works ? Math.round((top[1] / m.works) * 100) : 0;
   return `<section><div class="sec-head"><span class="sec-index">04</span><span class="sec-title">Состав работ</span>` +
     `<span class="sec-cap">${m.works} работ · часы</span></div>` +
-    `<div class="card">${rows}<div class="kv-note">Почти половина работ — комплексные осмотры по 0,15–0,19 НЧ: конвейер мелкой сервисной работы, а не крупный ремонт.</div></div></section>`;
+    `<div class="card">${rows}<div class="kv-note">Самая частая работа — <b>${esc(top[0])}</b>: ${top[1]} из ${m.works} (${share}%).` +
+    `${d.works.length > 1 ? " Остальное — " + (d.works.length - 1) + " видов работ поменьше." : ""}</div></div></section>`;
 }
-
 function secOrders(m) {
   const d = m.detail;
   const maxC = Math.max(...d.buckets.counts);
@@ -543,16 +643,16 @@ function secOrders(m) {
   ).join("");
   const labels = d.buckets.labels.map((l) => `<span>${l}</span>`).join("");
   const top = d.top.map((t, i) =>
-    `<div class="item"><div class="row-top"><span class="row-name">${i + 1}. ${t.num} · ${t.brand}</span>` +
+    `<div class="item"><div class="row-top"><span class="row-name">${i + 1}. ${esc(t.num)} · ${esc(t.brand)}</span>` +
     `<span class="row-val num">${fmt2(t.sum)}</span></div>` +
-    `<div class="row-sub">${t.type} · <span class="num">${fmt3(t.h)} НЧ</span></div></div>`
+    `<div class="row-sub">${esc(TYPE_LABEL[t.type] || t.type)} · <span class="num">${fmt3(t.h)} НЧ</span></div></div>`
   ).join("");
   const orders = d.orders.map((o, i) =>
-    `<tr><td class="num">${i + 1}</td><td class="num">${o[0]}</td><td>${d.orderTypes[o[1]] || o[1]}</td>` +
-    `<td class="r num">${o[3].toFixed(2)}</td><td>${o[2]}</td><td class="r num">${o[6].toFixed(2)}</td></tr>`
+    `<tr><td class="num">${i + 1}</td><td class="num">${esc(o[0])}</td><td>${esc(TYPE_LABEL[o[1]] || o[1])}</td>` +
+    `<td class="r num">${o[3].toFixed(2)}</td><td>${esc(o[2])}</td><td class="r num">${o[6].toFixed(2)}</td></tr>`
   ).join("");
   return `<section><div class="sec-head"><span class="sec-index">05</span><span class="sec-title">Заказ-наряды</span>` +
-    `<span class="sec-cap">${d.orders.length} ЗН · ночных НЧ: ${d.night}</span></div>` +
+    `<span class="sec-cap">${d.orders.length} ЗН · ночных НЧ: ${fmt2(d.night)}</span></div>` +
     `<div class="card">` +
     `<div class="hist">${cols}</div><div class="hist-labels">${labels}</div>` +
     `<div class="kv-note">Средний заказ-наряд — <b class="num">${fmt3(d.avgOrder.h)} НЧ ≈ ${fmt2(d.avgOrder.points)} балла</b>. ` +
@@ -565,53 +665,41 @@ function secOrders(m) {
     `<tbody>${orders}</tbody></table></div></details>` +
     `</div></section>`;
 }
-
 function secDynamics(m) {
-  const list = APP_DATA.months.slice().reverse();
+  const list = APP_DATA.months; // старые → новые, как отдаёт синхронизация
   const withData = list.filter((x) => x.total > 0);
+  if (!withData.length) return "";
   const max = Math.max(...withData.map((x) => x.total));
   const rows = list.map((x, i) => {
     let delta = "";
-    if (x.total > 0 && i > 0) {
-      const prev = list[i - 1];
-      if (prev.total > 0) {
-        const pct = Math.round(((x.total - prev.total) / prev.total) * 100);
-        const cls = pct > 0 ? "up" : pct < 0 ? "down" : "zero";
-        const sign = pct > 0 ? "+" : "";
-        delta = `<span class="delta ${cls}">${sign}${pct}%</span>`;
-      }
+    const prev = list[i - 1];
+    if (x.total > 0 && prev && prev.total > 0) {
+      const pct = Math.round(((x.total - prev.total) / prev.total) * 100);
+      delta = `<span class="delta ${pct > 0 ? "up" : pct < 0 ? "down" : "zero"}">${pct > 0 ? "+" : ""}${pct}%</span>`;
     }
-    return `<div class="dyn-row"><span class="dyn-name">${x.short} ${x.id.slice(0, 4)}</span>` +
+    return `<div class="dyn-row"><span class="dyn-name">${esc(x.short)} ${x.id.slice(0, 4)}</span>` +
       `<span class="dyn-bar"><i style="width:${x.total > 0 ? (x.total / max) * 100 : 0}%;background:${x.id === m.id ? "var(--accent)" : "var(--base)"}"></i></span>` +
       `<span class="dyn-total num">${fmt2(x.total)}</span><span class="dyn-x">${delta}</span></div>`;
   }).join("");
   return `<section><div class="sec-head"><span class="sec-index">06</span><span class="sec-title">Динамика по месяцам</span>` +
-    `<span class="sec-cap">итого бонусов</span></div><div class="card">${rows}` +
-    `<div class="kv-note">Часы в декабре упали вдвое (−48%), но итог просел только на 10% — спас рост базового бонуса. Главная потеря — исчезнувшая доп. выработка (−436,70).</div></div></section>`;
+    `<span class="sec-cap">итого бонусов</span></div><div class="card">${rows}<div class="kv-note">${dynamicsNote(m, list)}</div></div></section>`;
 }
-
-function secEmpty(what) {
-  return `<section><div class="sec-head"><span class="sec-title" style="color:var(--muted)">${what.charAt(0).toUpperCase() + what.slice(1)}</span></div>` +
-    `<div class="card"><div class="empty">Детальная разбивка (<b>${what}</b>) собиралась только для декабря 2026 — переключись на «Дек».</div></div></section>`;
+function dynamicsNote(m, list) {
+  if (!m.total) return "Месяц без начислений — сравнивать пока не с чем.";
+  let prev = null;
+  for (let i = list.findIndex((x) => x.id === m.id) - 1; i >= 0; i--) if (list[i].total > 0) { prev = list[i]; break; }
+  if (!prev) return "Первый месяц с начислениями — сравнивать пока не с чем.";
+  const pct = (a, b) => b ? Math.round(((a - b) / b) * 100) : 0;
+  const sign = (v) => (v > 0 ? "+" : "") + v;
+  const tp = pct(m.total, prev.total), hp = prev.hours ? pct(m.hours, prev.hours) : 0;
+  const extra = Math.round((m.extra - prev.extra) * 100) / 100;
+  const [mn, yr] = prev.label.split(" ");
+  return `К ${MONTH_TO[mn] || mn.toLowerCase()} ${yr}: итог <b>${sign(tp)}%</b>, часов <b>${sign(hp)}%</b>` +
+    (extra ? `, доп. выработка <b>${extra > 0 ? "+" : ""}${fmt2(extra)}</b>` : "") + ".";
 }
-
-/* ==================== АВТОВХОД ==================== */
-async function tryAutoLogin() {
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(LS_CREDS) || "null"); } catch (e) { saved = null; }
-  if (!saved || !saved.u || !saved.p) return;
-  setBusy(true);
-  try {
-    const data = await loadUserData(saved.u, saved.p);
-    $("#f-login").value = saved.u;
-    $("#f-remember").checked = true;
-    openApp(data);
-  } catch (e) {
-    localStorage.removeItem(LS_CREDS);
-    loginError("Сохранённый вход больше не действует: " + (e && e.message ? e.message : "ошибка.") + " Войдите заново.");
-  } finally {
-    setBusy(false);
-  }
+function secEmpty(m) {
+  return `<section><div class="sec-head"><span class="sec-index">03</span><span class="sec-title">Детализация</span></div>` +
+    `<div class="card"><div class="empty">По этому месяцу нет заказ-нарядов — разбивки по маркам, работам и нарядам не будет.</div></div></section>`;
 }
 
 /* ==================== PWA ==================== */
@@ -621,8 +709,14 @@ if ("serviceWorker" in navigator &&
 }
 
 /* ==================== СТАРТ ==================== */
-$("#screen-login").hidden = false;
-tryAutoLogin();
+$("#bm-code").value = BOOKMARKLET;
+try { vault = JSON.parse(localStorage.getItem(LS_VAULT) || "null"); } catch (e) { vault = null; }
+if (location.hash.startsWith("#sync=")) {
+  const code = location.hash.slice(6);
+  if (IS_PACK.test(code)) pendingPack = unb64url(code);
+}
+if (pendingPack) showEntry("sync");
+else { history.replaceState(null, "", location.pathname); showEntry(vault ? "unlock" : "first-run"); }
 </script>
 </body>
 </html>
