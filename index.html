@@ -98,6 +98,12 @@
   .avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--card-2);
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted)}
   .avatar svg{width:20px;height:20px}
+  .who-actions{flex:none;display:flex;align-items:center;gap:10px}
+  .icon-btn{flex:none;width:42px;height:42px;border-radius:50%;background:var(--card-2);
+    border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;
+    justify-content:center;cursor:pointer;transition:border-color .15s,color .15s}
+  .icon-btn:hover{border-color:var(--accent);color:var(--text)}
+  .icon-btn svg{width:18px;height:18px}
 
   .chips{display:flex;gap:7px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
@@ -256,10 +262,17 @@
           <h1 id="who-name"></h1>
           <div class="sub" id="who-sub"></div>
         </div>
-        <div class="avatar" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.5-5.5 8-5.5s6.4 1.9 8 5.5"/>
-          </svg>
+        <div class="who-actions">
+          <button class="icon-btn" id="btn-logout" type="button" aria-label="Выйти" title="Выйти">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v8"/><path d="M18.36 6.64a9 9 0 1 1-12.72 0"/>
+            </svg>
+          </button>
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="8" r="4"/><path d="M4 20c1.6-3.6 4.5-5.5 8-5.5s6.4 1.9 8 5.5"/>
+            </svg>
+          </div>
         </div>
       </div>
       <div class="chips" id="chips" role="tablist" aria-label="Месяц"></div>
@@ -276,9 +289,7 @@
     <footer>
       Данные: avtoprom.tech · личный отчёт по мотивации · срез от <span class="num">23.12.2026</span>.
       Данные расшифрованы на этом устройстве и на сервере лежат в зашифрованном виде.
-      <div class="actions">
-        <button class="btn btn-ghost" id="btn-logout" type="button">Выйти</button>
-      </div>
+      Выход — кнопка питания в шапке: сохранённый вход стирается, данные с экрана уходят.
     </footer>
   </div>
 </div>
